@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tatu Malinen — Portfolio
+
+Personal portfolio site built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and Framer Motion.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repository to GitHub
+2. Import the project in [Vercel](https://vercel.com)
+3. Deploy — no environment variables required
 
-## Learn More
+Update the site URL in `src/lib/site.ts` after deploying.
 
-To learn more about Next.js, take a look at the following resources:
+## Customization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | Purpose |
+|------|---------|
+| `src/lib/site.ts` | Name, email, links, SEO URL |
+| `src/lib/data.ts` | Projects, tech stack, experience |
+| `public/` | Add project screenshots and resume PDF |
+| `src/app/resume/page.tsx` | Resume content |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding project screenshots
 
-## Deploy on Vercel
+Replace screenshot placeholders by adding images to `public/projects/<slug>/` and updating the project pages to use `next/image`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Adding a resume PDF
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Place your PDF at `public/tatu-malinen-resume.pdf` and update the download button in `src/components/resume-download-button.tsx` to link to it.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- Framer Motion
