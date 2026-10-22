@@ -18,7 +18,7 @@ import { projects } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Featured projects including production SaaS backends, AI-powered applications, and thesis work.",
+    "Internal tools for Aluteräs, production SaaS backends, and AI-powered applications.",
 };
 
 export default function ProjectsPage() {
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
         <SectionHeader
           label="Projects"
           title="All projects"
-          description="Production systems, personal SaaS applications, and academic work."
+          description="Internal tools for Aluteräs, production SaaS, and personal projects."
         />
       </FadeIn>
 

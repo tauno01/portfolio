@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/projects/production-management",
+        destination: "/projects/aluteras-production-planner",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

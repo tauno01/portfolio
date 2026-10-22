@@ -30,11 +30,243 @@ export type Project = {
   features: string[];
   challenges: { title: string; description: string }[];
   learnings: string[];
+  security?: string;
   screenshots: { label: string; description: string; src?: string }[];
   screenshotsStatus?: "private" | "coming-soon";
 };
 
 export const projects: Project[] = [
+  {
+    slug: "aluteras-production-planner",
+    title: "Aluteräs Production Planner",
+    subtitle: "Aluteräs Oy · Production planning",
+    description:
+      "Excel-style production planning system for Aluteräs Oy, with weekly scheduling, a production overview, and live collaboration across the shop floor.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "WebSockets",
+    ],
+    featured: true,
+    private: true,
+    overview:
+      "The production planner is the core planning tool for Aluteräs Oy. It replaces spreadsheet-based scheduling with a web app for weekly production, project data, capacity, and shop-floor phases — sawing, machining, assembly, and installation.",
+    problem:
+      "Production was planned in Excel, with no shared schedule and no single view of what the floor was running. The company needed a system that matched how they already plan work, and that other internal tools could rely on for project data.",
+    architecture: [
+      { label: "Vite + React" },
+      { label: "FastAPI" },
+      { label: "WebSocket updates" },
+      { label: "PostgreSQL" },
+      { label: "Quality control & time tracking" },
+    ],
+    features: [
+      "Production dashboard for weekly hours by phase",
+      "Weekly planning and installation scheduling",
+      "Excel-like project grid with copy-paste and autosave",
+      "Capacity planning and work-phase breakdown",
+      "Meeting memos and a shared todo list",
+      "Realtime presence so several people can edit without overwriting each other",
+    ],
+    challenges: [
+      {
+        title: "Designing the schedule from shop-floor feedback",
+        description:
+          "Aluteräs did not have a scheduling system to copy. The weekly plan and production dashboard were shaped from how the team actually runs sawing, machining, assembly, and installation, then revised as they used it.",
+      },
+      {
+        title: "Keeping a shared plan consistent",
+        description:
+          "Several people edit the same weeks. The planner uses live updates so hour changes, presence, and planning views stay in sync instead of turning into conflicting spreadsheet copies.",
+      },
+    ],
+    learnings: [
+      "Designing a domain-specific schedule with the people who use it",
+      "Excel-like editing on top of a relational database",
+      "Realtime collaboration with WebSockets",
+      "A shared project model that quality control and time tracking can read",
+    ],
+    security:
+      "The planning API is not open. Passwords are stored as hashes, and data routes require a valid JWT before they run. Browser access is limited to known origins, so another website cannot call the API from a user's browser. The schedule is internal company data, and an unauthenticated endpoint would expose it.",
+    screenshots: [],
+    screenshotsStatus: "private",
+  },
+  {
+    slug: "aluteras-laadunvalvonta",
+    title: "Aluteräs Quality Control",
+    subtitle: "Aluteräs Oy · Quality documentation",
+    description:
+      "Quality-control app for project documents, inspections, measurement reports, and generated CE marks and declarations of performance.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "PDF generation",
+    ],
+    featured: true,
+    private: true,
+    overview:
+      "Laadunvalvonta is Aluteräs Oy's quality documentation system. It follows job numbers from the production planner and keeps inspections, drawings, measurement reports, and product declarations with the project they belong to.",
+    problem:
+      "Quality records were scattered across files and were hard to match to a specific product piece. The team needed one place to file documents, record inspections, and produce the marks and declarations that go out with the work.",
+    architecture: [
+      { label: "Next.js" },
+      { label: "PostgreSQL" },
+      { label: "Production planner job data" },
+      { label: "Generated PDFs" },
+    ],
+    features: [
+      "Project list driven by production-planner job numbers",
+      "Project documents filtered by product and document category",
+      "Inspection checklists, inspection minutes, and measurement reports",
+      "Generated CE marks and declarations of performance per product piece",
+      "Type-approval labels from product settings",
+      "Company and product settings for standards and certificate numbers",
+    ],
+    challenges: [
+      {
+        title: "Attaching documents to the right product piece",
+        description:
+          "A job contains many product rows and pieces. Filters and generated documents had to follow the planner's product categories, while still allowing project-wide files that are not tied to a single piece.",
+      },
+      {
+        title: "Generating the paperwork from product data",
+        description:
+          "CE marks, declarations of performance, and type-approval labels are produced from product settings and piece data, so the output stays tied to the piece it describes.",
+      },
+    ],
+    learnings: [
+      "Modeling manufacturing quality records around existing production data",
+      "PDF generation for marks, labels, and declarations",
+      "Permission-aware document and inspection workflows",
+    ],
+    security:
+      "Access inside the app follows the job. Installation and production users only reach their own inspections and photos. Company settings, product settings, and document management stay with the admin role. Those checks run before a page or action, so hiding a button is not the only control.",
+    screenshots: [],
+    screenshotsStatus: "private",
+  },
+  {
+    slug: "aluteras-tuntikirjaus",
+    title: "Aluteräs Time Tracking",
+    subtitle: "Aluteräs Oy · Shop-floor hours",
+    description:
+      "Time-tracking app where employees log hours, overtime, travel, and absences against production projects and phases.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+    ],
+    featured: true,
+    private: true,
+    overview:
+      "Tuntikirjaus is Aluteräs Oy's hour-entry system. Employees record time against planner projects and production phases. Supervisors review entries, and sign-in is checked against the central user directory rather than a separate account list.",
+    problem:
+      "Hours, overtime, travel, and absences needed to land on the same projects and phases used in production planning, with permissions that match who is allowed to view or edit them.",
+    architecture: [
+      { label: "Vite + React" },
+      { label: "FastAPI" },
+      { label: "PostgreSQL" },
+      { label: "User management (read-only)" },
+      { label: "Production planner projects" },
+    ],
+    features: [
+      "Hour entry by project, phase, and cost center",
+      "Overtime, extra work, daily allowance, and travel kilometers",
+      "Absence types alongside productive work",
+      "Supervisor views with an audit trail of edits",
+      "Login against the central employee and manager directory",
+      "Read-only access to planner projects when the planner is deployed",
+    ],
+    challenges: [
+      {
+        title: "One employee directory, separate sessions",
+        description:
+          "Time tracking does not keep its own passwords. It checks the central user tables with a read-only database role, then issues its own session. Account locks in user management still apply, without turning the two apps into single sign-on.",
+      },
+      {
+        title: "Hours that match how production is planned",
+        description:
+          "Entries use the same phases and projects as the planner, including shop-floor work, travel, packing, and other non-project time, so reported hours can be read next to the plan.",
+      },
+    ],
+    learnings: [
+      "Sharing identity data across internal apps without SSO",
+      "Permission checks that are revalidated on every request",
+      "Audit-friendly edits for supervisor corrections",
+    ],
+    security:
+      "Time tracking does not keep its own passwords. It checks the central directory through a read-only database role, then sets its own HttpOnly session cookie. Permissions and account status are checked again on later requests, including locks set in user management. Changes that carry the session cookie are refused unless the request comes from an allowed origin, and self-registration is disabled.",
+    screenshots: [],
+    screenshotsStatus: "private",
+  },
+  {
+    slug: "aluteras-kayttajanhallinta",
+    title: "Aluteräs User Management",
+    subtitle: "Aluteräs Oy · Access control",
+    description:
+      "Central directory for employees and managers, with per-application read and write access for the other Aluteräs tools.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
+      "JWT",
+      "Docker",
+    ],
+    featured: true,
+    private: true,
+    overview:
+      "Käyttäjänhallinta is the source of employee and manager accounts for Aluteräs Oy's internal tools. Managers sign in here to maintain people and to grant each person access to specific applications. Other apps read those accounts instead of keeping their own user lists.",
+    problem:
+      "Each new internal tool needed the same people, with different rights. Passwords and access could not be copied into every app, and employees who only log hours should not need accounts in the planning or quality tools.",
+    architecture: [
+      { label: "FastAPI" },
+      { label: "PostgreSQL" },
+      { label: "Employee & manager tables" },
+      { label: "Per-app access control" },
+      { label: "Time tracking & other tools" },
+    ],
+    features: [
+      "Employee records: name, contact details, username, role, and active status",
+      "Manager accounts with bcrypt passwords and JWT sessions",
+      "Per-application access, split into view and edit rights",
+      "Login lockout and IP throttling stored in the database",
+      "Alembic migrations and an audit log of changes",
+      "Read-only database access for time tracking",
+    ],
+    challenges: [
+      {
+        title: "Access that other apps can trust",
+        description:
+          "A manager's access is stored as a flexible map: which applications they can open, and whether that access is view-only or edit. Older true/false values still work, so apps that only check “can this person sign in?” do not break when finer permissions are added.",
+      },
+      {
+        title: "Lockouts that survive restarts",
+        description:
+          "Failed logins are counted in PostgreSQL, not in process memory, so a lock still holds across workers and restarts. Time tracking honors manager lockouts from this directory while keeping its own failure counters.",
+      },
+    ],
+    learnings: [
+      "A shared personnel model for several internal applications",
+      "Read/write permissions without forcing single sign-on",
+      "Database-backed rate limiting and account lockout",
+    ],
+    security:
+      "This directory is the account boundary for the other tools. Passwords are bcrypt hashes and have to meet a length and complexity check. The session is an HttpOnly cookie, and state-changing requests also need a CSRF token. Failed logins lock the account, and the counter is stored in the database so a restart does not clear it. In production the database role cannot be a superuser, signing keys are read from secret files so they can be rotated, and responses include hardening headers such as HSTS and a content security policy. A manager only receives the applications they need, as view or edit.",
+    screenshots: [],
+    screenshotsStatus: "private",
+  },
   {
     slug: "raptor24",
     title: "Raptor24",
@@ -186,57 +418,16 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "production-management",
-    title: "Production Management System",
-    subtitle: "Thesis Project · Company Client",
-    description:
-      "Custom production management platform replacing Excel spreadsheets for a manufacturing company — with scheduling and production overview built from real user feedback.",
-    technologies: ["Python", "FastAPI", "PostgreSQL", "React", "Vite"],
-    featured: true,
-    private: true,
-    overview:
-      "A production management system developed as my Bachelor's thesis project for a manufacturing company transitioning from Excel spreadsheets to a dedicated web application. The platform centralizes production tracking, scheduling, and overview in one place.",
-    problem:
-      "The company managed production entirely through Excel spreadsheets — a approach that doesn't scale, is hard to keep in sync, and offers no structured scheduling. They needed a purpose-built system tailored to how their production actually works.",
-    architecture: [
-      { label: "Vite + React Client" },
-      { label: "FastAPI REST API" },
-      { label: "Scheduling & Production Logic" },
-      { label: "PostgreSQL" },
-    ],
-    features: [
-      "Migration from Excel-based workflows to a centralized web platform",
-      "Production scheduling system designed iteratively from user feedback",
-      "Scheduling page for planning and managing production runs",
-      "Dashboard for production overview and at-a-glance status",
-      "Full-stack architecture with FastAPI backend and React frontend",
-    ],
-    challenges: [
-      {
-        title: "Designing a scheduling system from scratch",
-        description:
-          "The biggest challenge so far has been designing the scheduling system, since the company didn't have one before. There was no existing process to replicate — every design decision had to come from understanding their workflow through feedback and iteration.",
-      },
-      {
-        title: "Replacing entrenched spreadsheet workflows",
-        description:
-          "Moving a company off Excel required building software that matched how they already think about production, while still improving on what spreadsheets could offer in terms of structure and visibility.",
-      },
-    ],
-    learnings: [
-      "Building features driven by real user feedback",
-      "Designing domain-specific scheduling from the ground up",
-      "Full-stack development with FastAPI and React",
-      "Translating spreadsheet workflows into structured software",
-      "Balancing thesis requirements with production-ready delivery",
-    ],
-    screenshots: [],
-    screenshotsStatus: "coming-soon",
-  },
 ];
 
 export const experience = [
+  {
+    role: "Software development",
+    company: "Aluteräs Oy",
+    period: "2026",
+    description:
+      "Internal production software for a manufacturing company: production planning, quality control, time tracking, and centralized user management on FastAPI, React, Next.js, and PostgreSQL. Sessions, access control, and login protections were part of that work.",
+  },
   {
     role: "Backend Software Engineer (Intern)",
     company: "Raptor24",

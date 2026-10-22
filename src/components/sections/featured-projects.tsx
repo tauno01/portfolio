@@ -25,7 +25,7 @@ export function FeaturedProjects() {
           <SectionHeader
             label="Featured Projects"
             title="Selected work"
-            description="Production systems, personal SaaS projects, and ongoing thesis work."
+            description="Internal tools for Aluteräs, production SaaS, and AI-powered applications."
           />
         </FadeIn>
 

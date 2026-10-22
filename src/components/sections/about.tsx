@@ -16,8 +16,12 @@ export function About() {
             I&apos;m a backend-focused software engineer passionate about
             building scalable software, designing reliable architectures, and
             solving real-world problems. My experience includes production SaaS
-            development, OAuth integrations, asynchronous systems, AI-powered
-            applications, and modern full-stack development.
+            development, internal manufacturing systems, OAuth integrations,
+            asynchronous systems, AI-powered applications, and modern
+            full-stack development. On the Aluteräs tools I also handled the
+            practical security around them: hashed passwords, HttpOnly
+            sessions, CSRF checks, login lockouts, and access limited to the
+            application a person actually needs.
           </p>
         </FadeIn>
       </div>

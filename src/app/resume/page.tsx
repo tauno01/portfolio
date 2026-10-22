@@ -78,6 +78,39 @@ export default function ResumePage() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-medium text-foreground print:text-black">
+                  Aluteräs Oy — Internal production software
+                </h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  <li>
+                    Production planner replacing Excel scheduling, with a
+                    weekly plan, production dashboard, and live collaboration
+                  </li>
+                  <li>
+                    Quality-control app for inspections, measurement reports,
+                    and generated CE marks and declarations of performance
+                  </li>
+                  <li>
+                    Time tracking against planner projects and phases, with
+                    overtime, travel, absences, and supervisor review
+                  </li>
+                  <li>
+                    Central user management with per-application view and edit
+                    rights for the other internal tools
+                  </li>
+                  <li>
+                    Practical application security: hashed passwords, HttpOnly
+                    sessions, CSRF checks, login lockouts, and least-privilege
+                    access between the internal tools
+                  </li>
+                </ul>
+                <p className="mt-2 text-sm text-muted-foreground print:text-gray-600">
+                  Tech: Python, FastAPI, PostgreSQL, React, Vite, Next.js,
+                  TypeScript, Docker
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-medium text-foreground print:text-black">
                   Raptor24 Application (Intern – Backend Software Engineer)
                 </h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5">

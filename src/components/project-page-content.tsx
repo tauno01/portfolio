@@ -128,6 +128,14 @@ export function ProjectPageContent({ project }: ProjectPageContentProps) {
           </div>
         </ProjectSection>
 
+        {project.security && (
+          <ProjectSection title="Security">
+            <p className="leading-relaxed text-muted-foreground">
+              {project.security}
+            </p>
+          </ProjectSection>
+        )}
+
         <ProjectSection title="Challenges">
           <div className="space-y-6">
             {project.challenges.map((challenge) => (
