@@ -16,60 +16,43 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0b",
+          background: "#f6f1e7",
           padding: "64px",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: "Georgia, serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            color: "#71717a",
-            fontSize: 24,
+            color: "#8a4b2f",
+            fontSize: 20,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            fontFamily: "system-ui, sans-serif",
           }}
         >
-          <div
-            style={{
-              width: 12,
-              height: 12,
-              borderRadius: "50%",
-              background: "#fafafa",
-            }}
-          />
-          Portfolio
+          Oulu, Finland
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div
             style={{
-              fontSize: 64,
-              fontWeight: 600,
-              color: "#fafafa",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
+              fontSize: 68,
+              color: "#2a241c",
+              lineHeight: 1.05,
             }}
           >
             {siteConfig.name}
           </div>
           <div
             style={{
-              fontSize: 32,
-              color: "#a1a1aa",
+              fontSize: 28,
+              color: "#5c5348",
               lineHeight: 1.4,
+              fontFamily: "system-ui, sans-serif",
             }}
           >
-            Backend Software Engineer
-          </div>
-          <div
-            style={{
-              fontSize: 22,
-              color: "#71717a",
-              marginTop: 8,
-            }}
-          >
-            Python · FastAPI · PostgreSQL · AI Integrations
+            Full-stack developer
           </div>
         </div>
       </div>

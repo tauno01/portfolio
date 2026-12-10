@@ -51,13 +51,10 @@ export default function ResumePage() {
 
           <ResumeSection title="Profile">
             <p>
-              Backend-focused Software Engineer with hands-on experience
-              building production SaaS applications, scalable APIs, and
-              AI-powered systems. Experienced in Python, FastAPI, PostgreSQL,
-              OAuth integrations, asynchronous processing, and modern
-              full-stack development. Passionate about designing reliable
-              software and leveraging AI to accelerate development while
-              maintaining high code quality.
+              Full-stack developer with hands-on experience building production
+              SaaS applications, scalable APIs, AI-powered systems, and Azure
+              deployments. Experienced in Python, FastAPI, PostgreSQL, React,
+              Next.js, OAuth integrations, and asynchronous processing.
             </p>
           </ResumeSection>
 
@@ -68,7 +65,7 @@ export default function ResumePage() {
                 "Frontend: React, Next.js, Tailwind CSS, Qt, jQuery",
                 "Backend: FastAPI, Express.js, REST APIs, OAuth 2.0, JWT, Async Programming, SQLAlchemy, Pydantic",
                 "Databases: PostgreSQL, MySQL, Redis, Firebase",
-                "Cloud & DevOps: Docker, GitHub Actions, Vercel, Render, Neon, Upstash",
+                "Cloud & DevOps: Azure Container Apps, Azure Container Registry, Azure Database for PostgreSQL, Azure Files, Docker, GitHub Actions, Vercel, Render, Neon, Upstash",
                 "AI: LLM Application Development, Prompt Engineering, AI API Integrations",
               ]}
             />
@@ -102,10 +99,18 @@ export default function ResumePage() {
                     sessions, CSRF checks, login lockouts, and least-privilege
                     access between the internal tools
                   </li>
+                  <li>
+                    Deployed the apps to Azure Container Apps in Sweden Central
+                    with public HTTPS ingress, images in Azure Container
+                    Registry, and data in Azure Database for PostgreSQL.
+                    GitHub Actions tags each image with the git commit
+                  </li>
                 </ul>
                 <p className="mt-2 text-sm text-muted-foreground print:text-gray-600">
                   Tech: Python, FastAPI, PostgreSQL, React, Vite, Next.js,
-                  TypeScript, Docker
+                  TypeScript, Docker, Azure Container Apps, Azure Container
+                  Registry, Azure Database for PostgreSQL, Azure Files, GitHub
+                  Actions
                 </p>
               </div>
 

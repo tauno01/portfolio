@@ -128,6 +128,14 @@ export function ProjectPageContent({ project }: ProjectPageContentProps) {
           </div>
         </ProjectSection>
 
+        {project.cloud && (
+          <ProjectSection title="Cloud">
+            <p className="leading-relaxed text-muted-foreground">
+              {project.cloud}
+            </p>
+          </ProjectSection>
+        )}
+
         {project.security && (
           <ProjectSection title="Security">
             <p className="leading-relaxed text-muted-foreground">

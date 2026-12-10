@@ -3,25 +3,25 @@ import { SectionHeader } from "@/components/section-header";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-14 border-b border-border/50">
+    <section id="about" className="scroll-mt-16 border-b border-foreground/10">
       <div className="mx-auto max-w-5xl px-6 py-24">
         <FadeIn>
           <SectionHeader
             label="About"
-            title="Building reliable software at scale"
+            title="APIs, interfaces, and the deploy"
           />
         </FadeIn>
         <FadeIn delay={0.1}>
           <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            I&apos;m a backend-focused software engineer passionate about
-            building scalable software, designing reliable architectures, and
-            solving real-world problems. My experience includes production SaaS
-            development, internal manufacturing systems, OAuth integrations,
-            asynchronous systems, AI-powered applications, and modern
-            full-stack development. On the Aluteräs tools I also handled the
-            practical security around them: hashed passwords, HttpOnly
-            sessions, CSRF checks, login lockouts, and access limited to the
-            application a person actually needs.
+            I&apos;m a full-stack developer. I design APIs, build the
+            interfaces in front of them, and take the result through testing
+            and deployment. That includes production SaaS, OAuth and async
+            processing, AI integrations, and internal business applications.
+            On Azure I have deployed FastAPI, Vite, and Next.js apps to
+            Container Apps, with images in Container Registry and data in
+            Azure Database for PostgreSQL. Security shows up in the same work:
+            hashed passwords, HttpOnly sessions, CSRF checks, and access
+            limited to what a person needs.
           </p>
         </FadeIn>
       </div>

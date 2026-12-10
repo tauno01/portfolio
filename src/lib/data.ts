@@ -8,6 +8,10 @@ export const techStack = [
   "TypeScript",
   "Docker",
   "GitHub Actions",
+  "Azure Container Apps",
+  "Azure Container Registry",
+  "Azure Database for PostgreSQL",
+  "Azure Files",
   "OAuth",
   "LLMs",
   "Git",
@@ -31,9 +35,20 @@ export type Project = {
   challenges: { title: string; description: string }[];
   learnings: string[];
   security?: string;
+  cloud?: string;
   screenshots: { label: string; description: string; src?: string }[];
   screenshotsStatus?: "private" | "coming-soon";
 };
+
+const azureSkills =
+  "Azure Container Apps · Azure Container Registry · Azure Database for PostgreSQL · GitHub Actions";
+
+const azureDeployment =
+  "Deployed with the other apps to Azure Container Apps in Sweden Central, each with public HTTPS ingress. Linux images are built and pushed to Azure Container Registry, then run against Azure Database for PostgreSQL Flexible Server, with a separate database, a database role, and schema permissions. Database passwords and signing secrets stay in Container Apps secrets. GitHub Actions builds the image, tags it with the git commit, pushes it to the registry, and updates the container app.";
+
+function azureNote(extra?: string) {
+  return `${azureDeployment}${extra ? ` ${extra}` : ""} ${azureSkills}.`;
+}
 
 export const projects: Project[] = [
   {
@@ -51,6 +66,10 @@ export const projects: Project[] = [
       "PostgreSQL",
       "SQLAlchemy",
       "WebSockets",
+      "Azure Container Apps",
+      "Azure Container Registry",
+      "Azure Database for PostgreSQL",
+      "GitHub Actions",
     ],
     featured: true,
     private: true,
@@ -70,6 +89,7 @@ export const projects: Project[] = [
       "Weekly planning and installation scheduling",
       "Excel-like project grid with copy-paste and autosave",
       "Capacity planning and work-phase breakdown",
+      "Design and procurement tracking for profiles, fittings, glass, and doors",
       "Meeting memos and a shared todo list",
       "Realtime presence so several people can edit without overwriting each other",
     ],
@@ -93,6 +113,7 @@ export const projects: Project[] = [
     ],
     security:
       "The planning API is not open. Passwords are stored as hashes, and data routes require a valid JWT before they run. Browser access is limited to known origins, so another website cannot call the API from a user's browser. The schedule is internal company data, and an unauthenticated endpoint would expose it.",
+    cloud: azureNote(),
     screenshots: [],
     screenshotsStatus: "private",
   },
@@ -108,6 +129,11 @@ export const projects: Project[] = [
       "TypeScript",
       "PostgreSQL",
       "PDF generation",
+      "Azure Container Apps",
+      "Azure Container Registry",
+      "Azure Database for PostgreSQL",
+      "Azure Files",
+      "GitHub Actions",
     ],
     featured: true,
     private: true,
@@ -128,6 +154,7 @@ export const projects: Project[] = [
       "Generated CE marks and declarations of performance per product piece",
       "Type-approval labels from product settings",
       "Company and product settings for standards and certificate numbers",
+      "Sign-in against the central personnel directory, with separate rights for installation, production, and admin",
     ],
     challenges: [
       {
@@ -147,7 +174,8 @@ export const projects: Project[] = [
       "Permission-aware document and inspection workflows",
     ],
     security:
-      "Access inside the app follows the job. Installation and production users only reach their own inspections and photos. Company settings, product settings, and document management stay with the admin role. Those checks run before a page or action, so hiding a button is not the only control.",
+      "Quality control signs in against the same personnel directory as the other tools. Passwords are checked with bcrypt, and the session cookie stores a hash of the token rather than the token itself. The central account is checked again when the session is used, so a lock or a removed permission takes effect before the cookie expires. A shop-floor account cannot raise itself into the admin role.",
+    cloud: azureNote("Uploaded files are stored on Azure Files."),
     screenshots: [],
     screenshotsStatus: "private",
   },
@@ -165,6 +193,10 @@ export const projects: Project[] = [
       "FastAPI",
       "PostgreSQL",
       "Docker",
+      "Azure Container Apps",
+      "Azure Container Registry",
+      "Azure Database for PostgreSQL",
+      "GitHub Actions",
     ],
     featured: true,
     private: true,
@@ -206,6 +238,7 @@ export const projects: Project[] = [
     ],
     security:
       "Time tracking does not keep its own passwords. It checks the central directory through a read-only database role, then sets its own HttpOnly session cookie. Permissions and account status are checked again on later requests, including locks set in user management. Changes that carry the session cookie are refused unless the request comes from an allowed origin, and self-registration is disabled.",
+    cloud: azureNote(),
     screenshots: [],
     screenshotsStatus: "private",
   },
@@ -223,6 +256,10 @@ export const projects: Project[] = [
       "Alembic",
       "JWT",
       "Docker",
+      "Azure Container Apps",
+      "Azure Container Registry",
+      "Azure Database for PostgreSQL",
+      "GitHub Actions",
     ],
     featured: true,
     private: true,
@@ -264,6 +301,7 @@ export const projects: Project[] = [
     ],
     security:
       "This directory is the account boundary for the other tools. Passwords are bcrypt hashes and have to meet a length and complexity check. The session is an HttpOnly cookie, and state-changing requests also need a CSRF token. Failed logins lock the account, and the counter is stored in the database so a restart does not clear it. In production the database role cannot be a superuser, signing keys are read from secret files so they can be rotated, and responses include hardening headers such as HSTS and a content security policy. A manager only receives the applications they need, as view or edit.",
+    cloud: azureNote(),
     screenshots: [],
     screenshotsStatus: "private",
   },
@@ -422,11 +460,11 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    role: "Software development",
+    role: "Full-Stack Developer",
     company: "Aluteräs Oy",
     period: "2026",
     description:
-      "Internal production software for a manufacturing company: production planning, quality control, time tracking, and centralized user management on FastAPI, React, Next.js, and PostgreSQL. Sessions, access control, and login protections were part of that work.",
+      "Full-stack development for a manufacturing company: planning, quality control, time tracking, and user management. Deployed the apps to Azure Container Apps in Sweden Central, with images in Azure Container Registry and data in Azure Database for PostgreSQL.",
   },
   {
     role: "Backend Software Engineer (Intern)",

@@ -1,31 +1,30 @@
 import { FadeIn } from "@/components/fade-in";
 import { SectionHeader } from "@/components/section-header";
-import { Badge } from "@/components/ui/badge";
 import { techStack } from "@/lib/data";
 
 export function TechStackSection() {
   return (
-    <section id="tech" className="scroll-mt-14 border-b border-border/50">
+    <section id="tech" className="scroll-mt-16 border-b border-foreground/10">
       <div className="mx-auto max-w-5xl px-6 py-24">
         <FadeIn>
           <SectionHeader
-            label="Tech Stack"
-            title="Technologies I work with"
-            description="Tools and frameworks I use to build production-ready software."
+            label="Tools"
+            title="What I reach for"
+            description="Languages, frameworks, and the Azure services I use to run them."
           />
         </FadeIn>
-        <div className="flex flex-wrap gap-2">
-          {techStack.map((tech, index) => (
-            <FadeIn key={tech} delay={index * 0.03}>
-              <Badge
-                variant="outline"
-                className="h-8 rounded-lg border-border/60 bg-card/40 px-3 text-sm font-normal"
+        <FadeIn delay={0.05}>
+          <ul className="grid grid-cols-2 gap-x-8 border-t border-foreground/12 sm:grid-cols-3">
+            {techStack.map((tech) => (
+              <li
+                key={tech}
+                className="border-b border-foreground/12 py-3 text-sm text-foreground"
               >
                 {tech}
-              </Badge>
-            </FadeIn>
-          ))}
-        </div>
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
       </div>
     </section>
   );

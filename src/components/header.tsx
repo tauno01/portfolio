@@ -7,8 +7,8 @@ import { siteConfig } from "@/lib/site";
 
 const navItems = [
   { href: "/#about", label: "About" },
-  { href: "/#tech", label: "Tech" },
-  { href: "/#projects", label: "Projects" },
+  { href: "/#tech", label: "Tools" },
+  { href: "/#projects", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
   { href: "/resume", label: "Resume" },
@@ -19,23 +19,22 @@ export function Header() {
   const isHome = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+    <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link
           href="/"
-          className="text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
+          className="font-heading text-lg tracking-tight text-foreground"
         >
-          {siteConfig.name.split(" ")[0]}
-          <span className="text-muted-foreground">.</span>
+          {siteConfig.name}
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-5 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                "text-sm text-muted-foreground transition-colors hover:text-foreground",
                 !isHome && item.href.startsWith("/#") && "hidden",
                 pathname === item.href && "text-foreground"
               )}
@@ -47,7 +46,7 @@ export function Header() {
 
         <Link
           href="/#contact"
-          className="rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary md:hidden"
+          className="text-sm text-foreground underline decoration-mark underline-offset-4 md:hidden"
         >
           Contact
         </Link>

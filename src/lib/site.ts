@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Tatu Malinen",
-  title: "Tatu Malinen — Backend Software Engineer",
+  title: "Tatu Malinen — Full-Stack Developer",
   description:
-    "Backend-focused software engineer building scalable APIs, AI-powered SaaS applications, and modern full-stack software.",
+    "Full-stack developer building APIs, web applications, and Azure deployments with Python, TypeScript, and PostgreSQL.",
   url: "https://tatamalinen.dev",
   email: "tatu.malinen1@gmail.com",
   phone: "+358 46 561 2644",
